@@ -1,0 +1,39 @@
+name: Generate Year-in-Code Dashboard
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # runs once a day
+  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/year-in-code.svg"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the profile repo
+        uses: actions/checkout@v4
+
+      - name: Build the dashboard from real GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/year_in_code.py
+
+      - name: Commit the updated dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/year-in-code.svg
+          if git diff --cached --quiet; then
+            echo "Dashboard unchanged, nothing to commit."
+          else
+            git commit -m "Update year-in-code dashboard [skip ci]"
+            git push
+          fi
