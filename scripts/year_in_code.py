@@ -17,6 +17,7 @@ from pathlib import Path
 LOGIN = os.environ.get("LOGIN") or (sys.argv[1] if len(sys.argv) > 1 else "sultanofficial717")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 OUT = Path(__file__).resolve().parent.parent / "assets" / "year-in-code.svg"
+OUT_COMET = Path(__file__).resolve().parent.parent / "assets" / "contribution-comet.svg"
 
 MINT, TEAL, SKY, VIOLET, AMBER = "#34F5C5", "#2DD4BF", "#4CC9F0", "#9B8CFF", "#FFB454"
 TEXT, SOFT, MUTED = "#F4F7F9", "#C7D5DC", "#93A9B4"
@@ -258,11 +259,113 @@ def render(user, today=None):
 """
 
 
+def render_comet(user):
+    """Contribution grid with a comet sweeping across it, lighting each
+    week as it passes. Replaces the old snake animation."""
+    cal = user["contributionsCollection"]["contributionCalendar"]
+    weeks = cal["weeks"]
+    total = cal["totalContributions"]
+    active = sum(1 for w in weeks for d in w["contributionDays"]
+                 if d["contributionCount"] > 0)
+    n_weeks = max(1, len(weeks))
+
+    tile, gap = 16, 4
+    grid_w = n_weeks * (tile + gap) - gap
+    x0 = (1200 - grid_w) / 2
+    y0 = 96
+    dur = 9.0  # seconds for one comet pass
+
+    def tile_color(count):
+        if count == 0:
+            return "#ffffff", ".05"
+        if count <= 2:
+            return "#0F766E", ".85"
+        if count <= 5:
+            return TEAL, ".9"
+        if count <= 9:
+            return MINT, "1"
+        return AMBER, "1"
+
+    tiles = []
+    for wi, week in enumerate(weeks):
+        t = wi / n_weeks  # when the comet reaches this column
+        for d in week["contributionDays"]:
+            count = d["contributionCount"]
+            color, base_op = tile_color(count)
+            x = x0 + wi * (tile + gap)
+            y = y0 + d["weekday"] * (tile + gap)
+            peak = "1" if count else ".35"
+            tiles.append(
+                f'<rect x="{x:.0f}" y="{y}" width="{tile}" height="{tile}" rx="4" '
+                f'fill="{color}" fill-opacity="{base_op}">'
+                f'<animate attributeName="fill-opacity" '
+                f'values="{base_op};{base_op};{peak};{base_op};{base_op}" '
+                f'keyTimes="0;{max(0, t - 0.015):.3f};{t:.3f};{min(1, t + 0.09):.3f};1" '
+                f'dur="{dur}s" repeatCount="indefinite"/></rect>')
+
+    # Comet path: a gentle wave across the middle of the grid.
+    mid_y = y0 + 3 * (tile + gap) + tile / 2
+    path = (f"M {x0 - 30:.0f} {mid_y:.0f} "
+            f"C {x0 + grid_w * 0.25:.0f} {mid_y - 58:.0f}, "
+            f"{x0 + grid_w * 0.4:.0f} {mid_y + 58:.0f}, "
+            f"{x0 + grid_w * 0.55:.0f} {mid_y:.0f} "
+            f"C {x0 + grid_w * 0.7:.0f} {mid_y - 58:.0f}, "
+            f"{x0 + grid_w * 0.85:.0f} {mid_y + 58:.0f}, "
+            f"{x0 + grid_w + 30:.0f} {mid_y:.0f}")
+    comet = ""
+    for i, (r, op, begin) in enumerate([
+            (11, 1.0, 0), (8.5, .75, -0.14), (6.5, .55, -0.28),
+            (4.5, .38, -0.42), (3, .25, -0.56), (2, .16, -0.7)]):
+        fill = "#FFFFFF" if i == 0 else MINT
+        comet += (
+            f'<circle r="{r}" fill="{fill}" fill-opacity="{op}" filter="url(#glow)">'
+            f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" '
+            f'path="{path}"/></circle>')
+
+    rng = random.Random(42)
+    stars_bg = "".join(
+        f'<circle cx="{rng.uniform(20,1180):.0f}" cy="{rng.uniform(14,286):.0f}" '
+        f'r="{rng.uniform(.7,1.6):.1f}" fill="#ffffff" '
+        f'fill-opacity="{rng.uniform(.1,.45):.2f}"/>'
+        for _ in range(70))
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="~/contributions: {total:,} contributions over {active} active days in the last 12 months, shown as a grid lit by a passing comet.">
+<style>
+.sg{{font-family:'Space Grotesk',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}}
+.in{{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}}
+.mono{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E2E33"/><stop offset=".55" stop-color="#0A2027"/><stop offset="1" stop-color="#050F16"/></linearGradient>
+<clipPath id="pc"><rect width="1200" height="300" rx="18"/></clipPath>
+<pattern id="pd" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity=".05"/></pattern>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+<filter id="glow" x="-160%" y="-160%" width="420%" height="420%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g clip-path="url(#pc)">
+<rect width="1200" height="300" fill="url(#bg)"/><rect width="1200" height="300" fill="url(#pd)"/>
+<circle cx="130" cy="30" r="150" fill="{VIOLET}" opacity=".3" filter="url(#blur)"/>
+<circle cx="1100" cy="290" r="160" fill="#0E7C86" opacity=".38" filter="url(#blur)"/>
+{stars_bg}
+<text x="44" y="52" class="mono" font-size="16" fill="{MINT}">~/contributions</text>
+<text x="1156" y="52" text-anchor="end" class="in" font-size="15" fill="{SOFT}">{total:,} contributions · {active} active days</text>
+{''.join(tiles)}
+{comet}
+<text x="44" y="272" class="mono" font-size="13" fill="{MUTED}">one tile per day · brighter = more contributions · amber = big days</text>
+<text x="1156" y="272" text-anchor="end" class="mono" font-size="13" fill="{MUTED}">@{esc(LOGIN)}</text>
+</g>
+<rect x=".75" y=".75" width="1198.5" height="298.5" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+</svg>
+"""
+
+
 def main():
     user = fetch()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(render(user))
     print(f"Wrote {OUT}")
+    OUT_COMET.write_text(render_comet(user))
+    print(f"Wrote {OUT_COMET}")
 
 
 if __name__ == "__main__":
