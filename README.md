@@ -36,11 +36,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sultanofficial717/sultanofficial717/output/github-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sultanofficial717/sultanofficial717/output/github-snake.svg">
-    <img alt="github contribution snake" src="https://raw.githubusercontent.com/sultanofficial717/sultanofficial717/output/github-snake.svg">
-  </picture>
+  <img src="assets/contribution-comet.svg" width="100%" alt="~/contributions: my last 12 months of GitHub contributions as a grid lit by a passing comet. Brighter tiles mean more contributions, amber marks the big days. Updated daily.">
 </p>
 
 <p align="center"><sub>Islamabad, Pakistan · <a href="mailto:talharehman717@gmail.com">talharehman717@gmail.com</a> · open to research and AI engineering collaborations</sub></p>
