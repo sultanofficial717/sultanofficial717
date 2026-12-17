@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 190" width="580" height="190" role="img" aria-label="AutismLens: OCR + OpenCV screening intake, with reports cited to the manual so clinicians can verify. FastAPI · LangChain · ChromaDB.">
+<style>
+.sg{font-family:'Space Grotesk',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
+.in{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123B3F"/><stop offset=".55" stop-color="#0A2027"/><stop offset="1" stop-color="#06141B"/></linearGradient>
+<clipPath id="pc"><rect width="580" height="190" rx="18"/></clipPath>
+<pattern id="pd" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity=".06"/></pattern>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#34F5C5" stop-opacity="0"/><stop offset=".5" stop-color="#34F5C5" stop-opacity=".9"/><stop offset="1" stop-color="#34F5C5" stop-opacity="0"/></linearGradient>
+</defs>
+<g clip-path="url(#pc)"><rect width="580" height="190" fill="url(#bg)"/><rect width="580" height="190" fill="url(#pd)"/>
+
+<circle cx="540" cy="-10" r="120" fill="#34F5C5" opacity=".13"/>
+<rect y="0" width="220" height="3" fill="url(#g)"><animate attributeName="x" values="-220;580" dur="3.2s" repeatCount="indefinite"/></rect>
+<text x="30" y="58" class="sg" font-size="30" letter-spacing="-.5" fill="#fff">AutismLens</text>
+<text x="30" y="98" class="in" font-size="17.5" fill="#C7D5DC">OCR + OpenCV screening intake, with reports</text>
+<text x="30" y="124" class="in" font-size="17.5" fill="#C7D5DC">cited to the manual so clinicians can verify.</text>
+<circle cx="38" cy="160" r="7" fill="#34F5C5"/>
+<text x="54" y="166" class="in" font-size="16" fill="#F4F7F9">FastAPI · LangChain · ChromaDB</text>
+<text x="550" y="166" text-anchor="end" class="mono" font-size="16" fill="#34F5C5">see more -&gt;</text>
+
+</g>
+<rect x=".75" y=".75" width="578.5" height="188.5" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+</svg>

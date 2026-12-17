@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Talha Rehman. AI researcher and community builder working on verifiable AI. GDG Islamabad.">
+<style>
+.sg{font-family:'Space Grotesk',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
+.in{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123B3F"/><stop offset=".55" stop-color="#0A2027"/><stop offset="1" stop-color="#06141B"/></linearGradient>
+<clipPath id="pc"><rect width="1200" height="400" rx="22"/></clipPath>
+<pattern id="pd" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity=".06"/></pattern>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+<linearGradient id="name" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff"/>
+<stop offset=".55" stop-color="#34F5C5"><animate attributeName="offset" values="-.2;1.2" dur="4.5s" repeatCount="indefinite"/></stop>
+<stop offset=".65" stop-color="#ffffff"><animate attributeName="offset" values="-.1;1.3" dur="4.5s" repeatCount="indefinite"/></stop>
+<stop offset="1" stop-color="#ffffff"/></linearGradient>
+<clipPath id="typed"><rect x="122" y="70" height="40" width="0">
+<animate attributeName="width" values="0;0;92.4;92.4;0" keyTimes="0;.08;.3;.9;1" dur="7s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<g clip-path="url(#pc)"><rect width="1200" height="400" fill="url(#bg)"/><rect width="1200" height="400" fill="url(#pd)"/>
+
+<circle cx="180" cy="60" r="170" fill="#9B8CFF" opacity=".5" filter="url(#blur)"><animateTransform attributeName="transform" type="translate" values="0 0;60 40;0 0" dur="11s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>
+<circle cx="980" cy="330" r="190" fill="#0E7C86" opacity=".5" filter="url(#blur)"><animateTransform attributeName="transform" type="translate" values="0 0;-70 -30;0 0" dur="13s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>
+<circle cx="620" cy="420" r="150" fill="#0F766E" opacity=".5" filter="url(#blur)"><animateTransform attributeName="transform" type="translate" values="0 0;50 -50;0 0" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>
+<g class="mono" font-size="25">
+<text x="64" y="98" fill="#34F5C5">~ $</text>
+<text x="124" y="98" fill="#F4F7F9" clip-path="url(#typed)">whoami</text>
+<rect x="124" y="76" width="13" height="28" fill="#34F5C5">
+<animate attributeName="x" values="124;124;218.4;218.4;124" keyTimes="0;.08;.3;.9;1" dur="7s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+</g>
+<text x="60" y="208" class="sg" font-size="92" letter-spacing="-3" fill="url(#name)">Talha Rehman</text>
+<text x="64" y="262" class="in" font-size="28" fill="#C7D5DC">AI researcher <tspan fill="#34F5C5">/</tspan> community builder <tspan fill="#34F5C5">/</tspan> verifiable AI</text>
+<g class="in" font-size="19">
+<rect x="64" y="300" width="252" height="44" rx="22" fill="#34F5C5"/>
+<text x="190" y="328" text-anchor="middle" fill="#06231B" font-weight="700">@sultanofficial717</text>
+<rect x="330" y="300" width="252" height="44" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".28"/>
+<circle cx="354" cy="322" r="6" fill="#3DDC84"><animate attributeName="r" values="6;9;6" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.5;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="370" y="328" fill="#F4F7F9">GDG Islamabad</text>
+</g>
+<g transform="translate(985 205)"><g><circle r="70" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4"/>
+<circle cx="70" cy="0" r="7" fill="#34F5C5"><animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite" begin="0.0s"/></circle>
+<animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite"/></g><g><circle r="112" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="3 9"/>
+<circle cx="112" cy="0" r="6" fill="#4CC9F0"><animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite" begin="0.4s"/></circle>
+<animateTransform attributeName="transform" type="rotate" from="70 0 0" to="-290 0 0" dur="22s" repeatCount="indefinite"/></g><g><circle r="154" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4"/>
+<circle cx="154" cy="0" r="5" fill="#9B8CFF"><animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite" begin="0.8s"/></circle>
+<animateTransform attributeName="transform" type="rotate" from="140 0 0" to="500 0 0" dur="30s" repeatCount="indefinite"/></g><g><circle r="196" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="3 9"/>
+<circle cx="196" cy="0" r="4" fill="#FFB454"><animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite" begin="1.2000000000000002s"/></circle>
+<animateTransform attributeName="transform" type="rotate" from="210 0 0" to="-150 0 0" dur="40s" repeatCount="indefinite"/></g>
+<circle r="27" fill="#34F5C5"/><text y="8" text-anchor="middle" class="mono" font-size="19" fill="#06231B">TR</text></g>
+
+</g>
+<rect x=".75" y=".75" width="1198.5" height="398.5" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+</svg>

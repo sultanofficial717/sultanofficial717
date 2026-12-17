@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="I build AI people can actually check. Final-year BS AI student at Bahria University Islamabad, working on multimodal RAG and document pipelines. Founder of Techfusion, Bahria&#x27;s annual tech festival, and part of GDG Islamabad. Right now: taking AutismLens to deployment and mobile, and forecasting Brazil energy prices.">
+<style>
+.sg{font-family:'Space Grotesk',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
+.in{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123B3F"/><stop offset=".55" stop-color="#0A2027"/><stop offset="1" stop-color="#06141B"/></linearGradient>
+<clipPath id="pc"><rect width="1200" height="330" rx="18"/></clipPath>
+<pattern id="pd" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity=".06"/></pattern>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+
+</defs>
+<g clip-path="url(#pc)"><rect width="1200" height="330" fill="url(#bg)"/><rect width="1200" height="330" fill="url(#pd)"/>
+
+<circle cx="1060" cy="40" r="160" fill="#9B8CFF" opacity=".5" filter="url(#blur)"><animateTransform attributeName="transform" type="translate" values="0 0;-40 30;0 0" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>
+<circle cx="1150" cy="320" r="140" fill="#0E7C86" opacity=".5" filter="url(#blur)"><animateTransform attributeName="transform" type="translate" values="0 0;-30 -20;0 0" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>
+<text x="34" y="44" class="mono" font-size="15" fill="#34F5C5">~/about</text>
+<text x="34" y="100" class="sg" font-size="34" fill="#ffffff" opacity="0">I build AI people can actually check.
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0300;0.3033;0.3333;1" dur="9.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" values="0 18;0 18;0 0;0 0;0 -14;0 -14" keyTimes="0;0.0000;0.0300;0.3033;0.3333;1" dur="9.6s" repeatCount="indefinite"/></text><text x="34" y="100" class="sg" font-size="34" fill="#ffffff" opacity="0">RAG, computer vision, and messy real data.
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3633;0.6366;0.6666;1" dur="9.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" values="0 18;0 18;0 0;0 0;0 -14;0 -14" keyTimes="0;0.3333;0.3633;0.6366;0.6666;1" dur="9.6s" repeatCount="indefinite"/></text><text x="34" y="100" class="sg" font-size="34" fill="#ffffff" opacity="0">Community first: Techfusion, GDG Islamabad.
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6667;0.6967;0.9700;1.0000;1" dur="9.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" values="0 18;0 18;0 0;0 0;0 -14;0 -14" keyTimes="0;0.6667;0.6967;0.9700;1.0000;1" dur="9.6s" repeatCount="indefinite"/></text>
+<rect x="34" y="122" width="64" height="4" rx="2" fill="#34F5C5"><animate attributeName="width" values="64;180;64" dur="3.2s" repeatCount="indefinite"/></rect>
+<text x="34" y="172" class="in" font-size="20" fill="#C7D5DC">Final-year BS AI student at Bahria University Islamabad. Most of my work sits</text><text x="34" y="202" class="in" font-size="20" fill="#C7D5DC">between research and product: multimodal RAG, document pipelines, and models</text><text x="34" y="232" class="in" font-size="20" fill="#C7D5DC">that have to show their working. Outside the lab I founded Techfusion, Bahria&#x27;s</text><text x="34" y="262" class="in" font-size="20" fill="#C7D5DC">annual tech festival, and build with the GDG Islamabad community.</text>
+<rect x="34" y="278" width="12" height="12" rx="6" fill="#3DDC84"><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></rect>
+<text x="56" y="289" class="in" font-size="19" fill="#ffffff"><tspan font-weight="700">Right now:</tspan> taking <tspan fill="#34F5C5">AutismLens</tspan> to deployment + mobile, forecasting Brazil energy prices.</text>
+
+</g>
+<rect x=".75" y=".75" width="1198.5" height="328.5" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+</svg>
